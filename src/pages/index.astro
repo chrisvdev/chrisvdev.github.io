@@ -1,24 +1,83 @@
 ---
-
+const title = "GitHub | ChrisVDev";
+const description = "Encuentra los proyectos y el código de ChrisVDev en GitHub.";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.png" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>ChrisVDev's GitHub Index</title>
-	</head>
-	<body>
-		<h1>ChrisVDev's GitHub Index</h1>
-	</body>
-	<style>
-		body {
-			font-family: system-ui, sans-serif;
-			background-color: #0C0C0C;
-			color: #CCCCCC;
-		}
-	</style>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111111" />
+    <link rel="canonical" href="https://github.chrisvdev.ar/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://github.chrisvdev.ar/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://cdn.chrisvdev.ar" />
+    <style is:inline>
+      body { margin: 0; background: #0f0e0c; color: #fdfbf7; font: 1.125rem/1.6 system-ui, sans-serif; }
+      html[data-theme="light"] body { background: #f9f7f2; color: #1c1a17; }
+      a { color: inherit; }
+      nav, main, footer { padding: 1rem; }
+      nav ul { display: flex; justify-content: space-between; padding: 0; list-style: none; }
+      section { margin-block: 2rem; }
+      button { cursor: pointer; }
+      #theme-toggle svg { width: 2rem; height: 2rem; }
+      :focus-visible { outline: 3px solid #e5b842; outline-offset: 3px; }
+    </style>
+    <link rel="stylesheet" href="https://cdn.chrisvdev.ar/assets/shared/site.css" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li class="nav-brand">ChrisVDev / GitHub</li>
+        <li>
+          <button id="theme-toggle" type="button" aria-label="Cambiar tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20.5 L12,3.5 C16.6944204,3.5 20.5,7.30557963 20.5,12 C20.5,16.6944204 16.6944204,20.5 12,20.5 Z" fill="currentColor" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+    <main id="main-content" tabindex="-1">
+      <header class="hero">
+        <h1>ChrisVDev en GitHub</h1>
+        <div><span>Código, ideas y proyectos.</span></div>
+      </header>
+      <section>
+        <h2>Explora mi trabajo</h2>
+        <p>Visita mi perfil de GitHub para conocer mis proyectos y repositorios.</p>
+        <a class="shared-button" href="https://github.com/chrisvdev">Ir al perfil de GitHub</a>
+      </section>
+    </main>
+    <footer>
+      <p>Creado con <a href="https://astro.build/">Astro</a> y publicado en GitHub Pages.</p>
+      <p><a href="https://chrisvdev.ar/">Volver a ChrisVDev</a></p>
+    </footer>
+    <script>
+      const storageKey = "theme-preference";
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const systemTheme = () => window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      const getTheme = () => localStorage.getItem(storageKey) || systemTheme();
+      const applyTheme = (theme: string) => {
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        button?.setAttribute("aria-label", theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+      };
+      applyTheme(getTheme());
+      button?.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem(storageKey, next);
+        applyTheme(next);
+      });
+    </script>
+  </body>
 </html>
